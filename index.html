@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
     <title>ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates — بىتەرەپ، دەلىللەنگەن خەلقئارالىق ئاخبارات</title>
-    <meta name="description" content="ئەڭ يېڭى مېغىزلىق ئۇچۇرلار (Uyghur Key updates) — ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات مەنبەلىرىنى ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئەرەب، لاتىن ۋە كىرىل يېزىقلىرىدا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسى.">
+    <meta name="description" content="ئەڭ يېڭى مېغىزلىق ئۇچۇرلار (Uyghur Key updates) — ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات مەنبەلىرىنى ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئەرەب ۋە كىرىل يېزىقلىرىدا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسى.">
     <meta name="theme-color" content="#0F172A">
     <meta property="og:title" content="ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates">
     <meta property="og:description" content="بىتەرەپ، دەلىللەنگەن خەلقئارالىق ئاخبارات — Stichting East Turkistan Foundation (Netherlands, ANBI) تەشەببۇسى.">
@@ -47,9 +47,9 @@
                 }
 
                 var activeScript = paramScript || savedScript || (isKazakhstanOrKyrgyzstan() ? 'cyrl' : 'arab');
-                if (activeScript === 'latn' || activeScript === 'cyrl') {
+                if (activeScript === 'cyrl') {
                     document.documentElement.setAttribute('dir', 'ltr');
-                    document.documentElement.setAttribute('data-script', activeScript);
+                    document.documentElement.setAttribute('data-script', 'cyrl');
                 } else {
                     document.documentElement.setAttribute('dir', 'rtl');
                     document.documentElement.setAttribute('data-script', 'arab');
@@ -141,7 +141,6 @@
             --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
         }
 
-        [data-script="latn"],
         [data-script="cyrl"] {
             --font-ug: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
@@ -1742,10 +1741,9 @@
                 </div>
 
                 <div class="utility-controls">
-                    <!-- 3-Script Switcher (Arabic / Common Turkic Latin / Cyrillic) -->
+                    <!-- Dual-Script Switcher (Uyghur Arabic / Uyghur Cyrillic) -->
                     <div class="script-switcher" role="group" aria-label="يېزىق تاللاش / Script Selector">
                         <button type="button" class="script-btn active" data-script-opt="arab" onclick="setScript('arab')">ئۇيغۇرچە</button>
-                        <button type="button" class="script-btn" data-script-opt="latn" onclick="setScript('latn')">Uyğurçä</button>
                         <button type="button" class="script-btn" data-script-opt="cyrl" onclick="setScript('cyrl')">Уйғурчә</button>
                     </div>
 
@@ -1866,8 +1864,8 @@
                 <!-- Column 1: About & Methodology -->
                 <div class="footer-col">
                     <h2 data-ug="سۇپا ھەققىدە ۋە مېتودولوگىيە">سۇپا ھەققىدە ۋە مېتودولوگىيە</h2>
-                    <p class="footer-desc" data-ug="«ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates» ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات ئاگېنتلىقلىرىنىڭ كۈندىلىك خەۋەرلىرىنى RSS ئارقىلىق ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئۈچ يېزىقتا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسىدۇر.">
-                        «ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates» ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات ئاگېنتلىقلىرىنىڭ كۈندىلىك خەۋەرلىرىنى RSS ئارقىلىق ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئۈچ يېزىقتا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسىدۇر.
+                    <p class="footer-desc" data-ug="«ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates» ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات ئاگېنتلىقلىرىنىڭ كۈندىلىك خەۋەرلىرىنى RSS ئارقىلىق ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئەرەب ۋە كىرىل يېزىقلىرىدا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسىدۇر.">
+                        «ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates» ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات ئاگېنتلىقلىرىنىڭ كۈندىلىك خەۋەرلىرىنى RSS ئارقىلىق ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئەرەب ۋە كىرىل يېزىقلىرىدا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسىدۇر.
                     </p>
                     <div class="footer-links">
                         <button type="button" class="footer-modal-btn" onclick="openModal('policyModal')">
@@ -2002,12 +2000,12 @@
                     <li data-ug="بىتەرەپلىك ۋە ئاپتوماتىك يىغىش: بارلىق خەۋەرلەر سىياسىي ياكى سودا ئارىلىشىشسىز، خەلقئارالىق نوپۇزلۇق RSS ئېقىملىرىدىن بىۋاسىتە تارتىلىدۇ.">بىتەرەپلىك ۋە ئاپتوماتىك يىغىش: بارلىق خەۋەرلەر سىياسىي ياكى سودا ئارىلىشىشسىز، خەلقئارالىق نوپۇزلۇق RSS ئېقىملىرىدىن بىۋاسىتە تارتىلىدۇ.</li>
                     <li data-ug="سۈنئىي ئەقىل تەرجىمىسىنىڭ ئوچۇقلۇقى (EU AI Transparency): ھەر بىر خەۋەرنىڭ ئۇيغۇرچە نۇسخىسى ئاپتوماتىك ماشىنا تەرجىمىسى ئىكەنلىكى ئېنىق ئەسكەرتىلىدۇ ۋە ئەسلى ئىنگلىزچە ماۋزۇسى بىللە كۆرسىتىلىدۇ.">سۈنئىي ئەقىل تەرجىمىسىنىڭ ئوچۇقلۇقى (EU AI Transparency): ھەر بىر خەۋەرنىڭ ئۇيغۇرچە نۇسخىسى ئاپتوماتىك ماشىنا تەرجىمىسى ئىكەنلىكى ئېنىق ئەسكەرتىلىدۇ ۋە ئەسلى ئىنگلىزچە ماۋزۇسى بىللە كۆرسىتىلىدۇ.</li>
                     <li data-ug="نەشر ھوقۇقىغا ھۆرمەت (EU DSM Copyright Compliance): سۇپىمىز ئەسلى ماقالىنىڭ تولۇق مەزمۇنىنى كۆچۈرمەيدۇ؛ پەقەت RSS خۇلاسىسىنىلا تەرجىمە قىلىپ، ئوقۇرمەنلەرنى بىۋاسىتە ئەسلى مەنبەگە يېتەكلەيدۇ.">نەشر ھوقۇقىغا ھۆرمەت (EU DSM Copyright Compliance): سۇپىمىز ئەسلى ماقالىنىڭ تولۇق مەزمۇنىنى كۆچۈرمەيدۇ؛ پەقەت RSS خۇلاسىسىنىلا تەرجىمە قىلىپ، ئوقۇرمەنلەرنى بىۋاسىتە ئەسلى مەنبەگە يېتەكلەيدۇ.</li>
-                    <li data-ug="كۆپ يېزىقلىق ئۇيغۇر تىلى كاپالىتى: دۇنيانىڭ ھەرقايسى جايلىرىدىكى ئۇيغۇرلارنىڭ باراۋەر ئۇچۇرغا ئېرىشىشى ئۈچۈن ئەرەب، لاتىن ۋە كىرىل يېزىقلىرى تەڭ قوللىنىلىدۇ.">كۆپ يېزىقلىق ئۇيغۇر تىلى كاپالىتى: دۇنيانىڭ ھەرقايسى جايلىرىدىكى ئۇيغۇرلارنىڭ باراۋەر ئۇچۇرغا ئېرىشىشى ئۈچۈن ئەرەب، لاتىن ۋە كىرىل يېزىقلىرى تەڭ قوللىنىلىدۇ.</li>
+                    <li data-ug="قوش يېزىقلىق ئۇيغۇر تىلى كاپالىتى: دۇنيانىڭ ھەرقايسى جايلىرىدىكى ئۇيغۇرلارنىڭ باراۋەر ئۇچۇرغا ئېرىشىشى ئۈچۈن ئۇيغۇرچە ئەرەب ۋە كىرىل يېزىقلىرى تەڭ قوللىنىلىدۇ.">قوش يېزىقلىق ئۇيغۇر تىلى كاپالىتى: دۇنيانىڭ ھەرقايسى جايلىرىدىكى ئۇيغۇرلارنىڭ باراۋەر ئۇچۇرغا ئېرىشىشى ئۈچۈن ئۇيغۇرچە ئەرەب ۋە كىرىل يېزىقلىرى تەڭ قوللىنىلىدۇ.</li>
                     <li data-ug="تۈزىتىش مېخانىزمى: ئوقۇرمەنلەر تەرىپىدىن مەلۇم قىلىنغان تەرجىمە ياكى ئاتالغۇ مەسىلىلىرى تېخنىكىلىق گۇرۇپپا تەرىپىدىن تەكشۈرۈلىدۇ.">تۈزىتىش مېخانىزمى: ئوقۇرمەنلەر تەرىپىدىن مەلۇم قىلىنغان تەرجىمە ياكى ئاتالغۇ مەسىلىلىرى تېخنىكىلىق گۇرۇپپا تەرىپىدىن تەكشۈرۈلىدۇ.</li>
                 </ul>
                 <div class="en-summary-box">
                     <strong>English Summary (For European Institutional &amp; Grant Reviewers):</strong><br>
-                    Operated by <strong>Stichting East Turkistan Foundation</strong> (Netherlands, KvK 78662168, ANBI public-benefit status), this non-commercial platform aggregates public RSS summaries from vetted international newsrooms, labels every machine translation transparently, respects EU copyright by linking directly to original publishers, and supports Uyghur Arabic, Latin, and Cyrillic scripts with zero user tracking.
+                    Operated by <strong>Stichting East Turkistan Foundation</strong> (Netherlands, KvK 78662168, ANBI public-benefit status), this non-commercial platform aggregates public RSS summaries from vetted international newsrooms, labels every machine translation transparently, respects EU copyright by linking directly to original publishers, and supports both Uyghur Arabic and Uyghur Cyrillic scripts with zero user tracking.
                 </div>
             </div>
         </div>
@@ -2056,7 +2054,7 @@
                 <ul class="policy-list">
                     <li data-ug="ھېسابات ۋە شەخسىي ئۇچۇر يىغمايمىز: ئوقۇرمەنلەر تىزىملاتماي، ئېلخەت ياكى تېلېفون نومۇرى بەرمەي تۇرۇپلا بارلىق خەۋەرلەرنى بىخەتەر ئوقۇيالايدۇ.">ھېسابات ۋە شەخسىي ئۇچۇر يىغمايمىز: ئوقۇرمەنلەر تىزىملاتماي، ئېلخەت ياكى تېلېفون نومۇرى بەرمەي تۇرۇپلا بارلىق خەۋەرلەرنى بىخەتەر ئوقۇيالايدۇ.</li>
                     <li data-ug="كۇكى (Cookie) ۋە ئېلان ئىز قوغلىغۇچ يوق: تور بېكەتتە Google Analytics، ئېلان تورلىرى، ئىجتىمائىي تاراتقۇ پىكسېللىرى ياكى سىرتقى خەت نۇسخىسى (Google Fonts) ئىز قوغلىغۇچلىرى ئىشلىتىلمەيدۇ.">كۇكى (Cookie) ۋە ئېلان ئىز قوغلىغۇچ يوق: تور بېكەتتە Google Analytics، ئېلان تورلىرى، ئىجتىمائىي تاراتقۇ پىكسېللىرى ياكى سىرتقى خەت نۇسخىسى (Google Fonts) ئىز قوغلىغۇچلىرى ئىشلىتىلمەيدۇ.</li>
-                    <li data-ug="يەرلىك ساقلاش (Local Storage): پەقەت سىزنىڭ تور كۆرگۈچىڭىز ئىچىدىلا يورۇق/قاراڭغۇ ھالەت، تاللىغان يېزىق (ئەرەب/لاتىن/كىرىل) ۋە 15 مىنۇتلۇق خەۋەر كەشى ساقلىنىدۇ؛ بۇ ئۇچۇرلار بىزنىڭ سېرۋېرىمىزغا ئەۋەتىلمەيدۇ.">يەرلىك ساقلاش (Local Storage): پەقەت سىزنىڭ تور كۆرگۈچىڭىز ئىچىدىلا يورۇق/قاراڭغۇ ھالەت، تاللىغان يېزىق (ئەرەب/لاتىن/كىرىل) ۋە 15 مىنۇتلۇق خەۋەر كەشى ساقلىنىدۇ؛ بۇ ئۇچۇرلار بىزنىڭ سېرۋېرىمىزغا ئەۋەتىلمەيدۇ.</li>
+                    <li data-ug="يەرلىك ساقلاش (Local Storage): پەقەت سىزنىڭ تور كۆرگۈچىڭىز ئىچىدىلا يورۇق/قاراڭغۇ ھالەت، تاللىغان يېزىق (ئەرەب/كىرىل) ۋە 15 مىنۇتلۇق خەۋەر كەشى ساقلىنىدۇ؛ بۇ ئۇچۇرلار بىزنىڭ سېرۋېرىمىزغا ئەۋەتىلمەيدۇ.">يەرلىك ساقلاش (Local Storage): پەقەت سىزنىڭ تور كۆرگۈچىڭىز ئىچىدىلا يورۇق/قاراڭغۇ ھالەت، تاللىغان يېزىق (ئەرەب/كىرىل) ۋە 15 مىنۇتلۇق خەۋەر كەشى ساقلىنىدۇ؛ بۇ ئۇچۇرلار بىزنىڭ سېرۋېرىمىزغا ئەۋەتىلمەيدۇ.</li>
                     <li data-ug="سىرتقى ئۇلىنىشلار: خەۋەرنىڭ ئەسلى مەنبەسىنى ئاچقاندا مەخپىيەتلىكنى قوغداش ئۈچۈن no-referrer سىياسىتى قوللىنىلىدۇ.">سىرتقى ئۇلىنىشلار: خەۋەرنىڭ ئەسلى مەنبەسىنى ئاچقاندا مەخپىيەتلىكنى قوغداش ئۈچۈن no-referrer سىياسىتى قوللىنىلىدۇ.</li>
                 </ul>
                 <div class="en-summary-box">
@@ -2233,17 +2231,8 @@
         let hasEdgeRssApi = true;
 
         // =========================================================
-        // 1. Uyghur 3-Script Transliterator (UAS -> OTS Common Turkic Latin & USY Cyrillic)
+        // 1. Uyghur Dual-Script Transliterator (UAS Arabic -> USY Cyrillic)
         // =========================================================
-        // Organization of Turkic States (OTS) 34-letter Common Turkic Alphabet (Baku 2024)
-        const UG_TO_LATN = {
-            'ا': 'a', 'ە': 'ä', 'ې': 'e', 'ى': 'i', 'و': 'o', 'ۇ': 'u', 'ۆ': 'ö', 'ۈ': 'ü',
-            'ب': 'b', 'پ': 'p', 'ت': 't', 'ج': 'c', 'چ': 'ç', 'خ': 'x', 'د': 'd', 'ر': 'r',
-            'ز': 'z', 'ژ': 'j', 'س': 's', 'ش': 'ş', 'غ': 'ğ', 'ف': 'f', 'ق': 'q', 'ك': 'k',
-            'گ': 'g', 'ڭ': 'ñ', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ھ': 'h', 'ۋ': 'v', 'ي': 'y',
-            '،': ',', '؛': ';', '؟': '?', 'ـ': ''
-        };
-
         const UG_TO_CYRL = {
             'ا': 'а', 'ە': 'ә', 'ې': 'е', 'ى': 'и', 'و': 'о', 'ۇ': 'у', 'ۆ': 'ө', 'ۈ': 'ү',
             'ب': 'б', 'پ': 'п', 'ت': 'т', 'ج': 'җ', 'چ': 'ч', 'خ': 'х', 'د': 'д', 'ر': 'р',
@@ -2255,8 +2244,7 @@
         const UG_LETTER_RE = /[\u0621-\u06FF]/;
 
         function transliterateUyghur(text, script) {
-            if (!text || script === 'arab') return text || '';
-            const map = script === 'cyrl' ? UG_TO_CYRL : UG_TO_LATN;
+            if (!text || script !== 'cyrl') return text || '';
             let out = '';
             const str = String(text);
 
@@ -2265,22 +2253,20 @@
                 if (ch === 'ئ') {
                     const prev = i > 0 ? str[i - 1] : '';
                     const next = i + 1 < str.length ? str[i + 1] : '';
-                    // Insert syllable separator only between Uyghur letters
                     if (prev && UG_LETTER_RE.test(prev) && next && UG_LETTER_RE.test(next)) {
-                        out += script === 'cyrl' ? 'ъ' : "'";
+                        out += 'ъ';
                     }
                     continue;
                 }
-                if (Object.prototype.hasOwnProperty.call(map, ch)) {
-                    out += map[ch];
+                if (Object.prototype.hasOwnProperty.call(UG_TO_CYRL, ch)) {
+                    out += UG_TO_CYRL[ch];
                 } else {
                     out += ch;
                 }
             }
 
-            // Capitalize first letter of sentences cleanly for Common Turkic Latin & Cyrillic
-            return out.replace(/(^|[.!?«]\s*)([a-zäçğöüşñа-яәөүҗқғһң])/g, function(m, prefix, letter) {
-                if (script === 'latn' && letter === 'i') return prefix + 'İ';
+            // Capitalize first letter of sentences cleanly for Cyrillic
+            return out.replace(/(^|[.!?«]\s*)([а-яәөүҗқғһң])/g, function(m, prefix, letter) {
                 return prefix + letter.toUpperCase();
             });
         }
@@ -2290,7 +2276,7 @@
         }
 
         function setScript(script, persist = true) {
-            if (script !== 'arab' && script !== 'latn' && script !== 'cyrl') script = 'arab';
+            if (script !== 'arab' && script !== 'cyrl') script = 'arab';
             currentScript = script;
             document.documentElement.setAttribute('data-script', script);
             document.documentElement.setAttribute('dir', script === 'arab' ? 'rtl' : 'ltr');
