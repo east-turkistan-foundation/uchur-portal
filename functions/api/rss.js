@@ -10,7 +10,8 @@ const ALLOWED_HOSTS = new Set([
     'www.nature.com',
     'www.who.int',
     'euvsdisinfo.eu',
-    'fullfact.org'
+    'fullfact.org',
+    'news.google.com'
 ]);
 
 export async function onRequestGet(context) {

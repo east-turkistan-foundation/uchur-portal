@@ -9,6 +9,11 @@ const CATEGORY_FEEDS = {
         { url: 'https://www.theguardian.com/world/rss', source: 'The Guardian' },
         { url: 'https://www.euronews.com/rss?format=mrss&level=theme&name=news', source: 'Euronews' }
     ],
+    uyghurs: [
+        { url: 'https://www.theguardian.com/world/uyghurs/rss', source: 'The Guardian' },
+        { url: 'https://news.google.com/rss/search?q=Uyghur+OR+Uyghurs+OR+%22East+Turkistan%22+OR+Xinjiang+when:30d&hl=en-US&gl=US&ceid=US:en', source: 'International Media', isGoogleNews: true },
+        { url: 'https://news.google.com/rss/search?q=Uighur+OR+Uyghur+human+rights+OR+EU+when:30d&hl=en-GB&gl=GB&ceid=GB:en', source: 'European Media', isGoogleNews: true }
+    ],
     world: [
         { url: 'https://feeds.bbci.co.uk/news/world/rss.xml', source: 'BBC World' },
         { url: 'https://rss.dw.com/xml/rss-en-world', source: 'Deutsche Welle' },
@@ -125,14 +130,26 @@ function extractBestImage(block) {
     return bestUrl;
 }
 
-function parseRssFeed(xml, sourceName) {
+function parseRssFeed(xml, sourceName, isGoogleNews = false) {
     const items = [];
     const itemRe = /<item\b[^>]*>([\s\S]*?)<\/item>/gi;
     let m;
-    while ((m = itemRe.exec(xml)) !== null && items.length < 8) {
+    let feedRank = 0;
+    while ((m = itemRe.exec(xml)) !== null && items.length < 10) {
         const block = m[1];
-        const title = decodeEntities(getTag(block, 'title'));
+        let title = decodeEntities(getTag(block, 'title'));
         if (!title || title.length < 8) continue;
+
+        let itemSource = sourceName;
+        if (isGoogleNews) {
+            const srcTag = decodeEntities(getTag(block, 'source'));
+            if (srcTag) itemSource = srcTag;
+            const dashIdx = title.lastIndexOf(' - ');
+            if (dashIdx > 10) {
+                if (!srcTag) itemSource = title.slice(dashIdx + 3).trim();
+                title = title.slice(0, dashIdx).trim();
+            }
+        }
 
         let link = decodeEntities(getTag(block, 'link'));
         if (!link) {
@@ -155,11 +172,49 @@ function parseRssFeed(xml, sourceName) {
             description,
             link,
             pubDate,
-            source: sourceName,
-            image
+            source: itemSource,
+            image,
+            feedRank: feedRank++
         });
     }
     return items;
+}
+
+// Editorial importance scoring: boosts major world/policy/human-rights news,
+// filters out trivial sports/celebrity/quiz/lifestyle fluff on Top Stories.
+const HIGH_IMPACT_RE = /\b(eu|european union|un|united nations|nato|summit|treaty|sanction|election|parliament|president|prime minister|war|ceasefire|peace|crisis|economy|inflation|central bank|trade|tariff|climate|ai|artificial intelligence|cyber|security|human rights|refugee|uyghur|china|russia|ukraine|us|middle east|gaza|iran|taiwan|court|law|nuclear|energy|oil|diplomacy|military|strike|border|asylum)\b/i;
+const TRIVIAL_FLUFF_RE = /\b(quiz|crossword|horoscope|recipe|premier league|football|soccer|cricket|rugby|tennis|golf|f1|formula 1|boxing|nba|nfl|transfer news|strictly come|love island|kardashian|celebrity|box office|movie review|film review|tv review|album review|fashion week|royal gossip|dating|astrology|pet of the|best deals|shopping|wordle)\b/i;
+
+function scoreImportance(item, category) {
+    const text = `${item.title} ${item.description}`;
+    let score = 0;
+
+    // 1. Editorial lead position from original newsroom RSS (rank 0 is editor's top pick)
+    score += Math.max(0, 32 - (item.feedRank || 0) * 5);
+
+    // 2. Recency bonus (fresher stories rank higher, gentle decay over 48h)
+    const ts = Date.parse(item.pubDate);
+    if (!isNaN(ts)) {
+        const ageHours = Math.max(0, (Date.now() - ts) / 3600000);
+        score += Math.max(0, 24 - ageHours * 0.6);
+    }
+
+    // 3. High-impact topic bonus
+    if (HIGH_IMPACT_RE.test(text)) {
+        score += 18;
+    }
+
+    // 4. Strong penalty for trivial/sports/entertainment fluff on Top Stories & World
+    if ((category === 'top' || category === 'world') && TRIVIAL_FLUFF_RE.test(text)) {
+        score -= 60;
+    }
+
+    // 5. Visual quality bonus (stories with images present better as lead cards)
+    if (item.image) {
+        score += 6;
+    }
+
+    return score;
 }
 
 async function fetchWithTimeout(url, options = {}, ms = 6500) {
@@ -183,7 +238,7 @@ async function fetchFeed(feedConfig) {
         }, 6000);
         if (!res.ok) return [];
         const xml = await res.text();
-        return parseRssFeed(xml, feedConfig.source);
+        return parseRssFeed(xml, feedConfig.source, Boolean(feedConfig.isGoogleNews));
     } catch {
         return [];
     }
@@ -259,35 +314,52 @@ export async function onRequestGet(context) {
     const feeds = CATEGORY_FEEDS[category];
     const results = await Promise.all(feeds.map(fetchFeed));
 
-    // Interleave sources for editorial diversity (up to 12 deduplicated items)
-    const merged = [];
+    // Deduplicate all candidates, filter fluff on Top Stories, and rank by editorial importance
+    const candidates = [];
     const seen = new Set();
-    let round = 0;
-    while (merged.length < 12 && round < 8) {
-        let added = false;
-        for (const list of results) {
-            if (list[round]) {
-                const key = list[round].title.toLowerCase().slice(0, 60);
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    merged.push(list[round]);
-                    added = true;
-                    if (merged.length >= 12) break;
-                }
-            }
+    for (const list of results) {
+        for (const item of list) {
+            const key = item.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 48);
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            candidates.push({
+                ...item,
+                importance: scoreImportance(item, category)
+            });
         }
-        if (!added) break;
-        round++;
     }
 
-    if (merged.length === 0) {
+    if (candidates.length === 0) {
         return new Response(JSON.stringify({ status: 'error', articles: [] }), {
             status: 502,
             headers: { 'Content-Type': 'application/json; charset=utf-8' }
         });
     }
 
-    merged.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
+    // Sort by editorial importance descending, while keeping source diversity (max 4 per source on multi-feed tabs)
+    candidates.sort((a, b) => b.importance - a.importance);
+
+    const merged = [];
+    const sourceCounts = {};
+    const maxPerSource = category === 'uyghurs' ? 6 : 4;
+    for (const item of candidates) {
+        if (category === 'top' && item.importance < 0 && candidates.length > 12) continue;
+        const sc = sourceCounts[item.source] || 0;
+        if (sc >= maxPerSource) continue;
+        sourceCounts[item.source] = sc + 1;
+        merged.push(item);
+        if (merged.length >= 12) break;
+    }
+
+    // If strict filter left fewer than 8 items, fill from remaining candidates
+    if (merged.length < 8) {
+        for (const item of candidates) {
+            if (!merged.includes(item)) {
+                merged.push(item);
+                if (merged.length >= 12) break;
+            }
+        }
+    }
 
     const articles = await Promise.all(merged.map(async (item) => {
         const [pair, ogImg] = await Promise.all([
