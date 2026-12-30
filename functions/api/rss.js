@@ -8,7 +8,9 @@ const ALLOWED_HOSTS = new Set([
     'www.france24.com',
     'www.aljazeera.com',
     'www.nature.com',
-    'www.who.int'
+    'www.who.int',
+    'euvsdisinfo.eu',
+    'fullfact.org'
 ]);
 
 export async function onRequestGet(context) {

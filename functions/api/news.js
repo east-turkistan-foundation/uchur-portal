@@ -34,8 +34,34 @@ const CATEGORY_FEEDS = {
         { url: 'https://feeds.bbci.co.uk/news/health/rss.xml', source: 'BBC Health' },
         { url: 'https://www.theguardian.com/society/health/rss', source: 'The Guardian' },
         { url: 'https://www.who.int/rss-feeds/news-english.xml', source: 'WHO News' }
+    ],
+    factcheck: [
+        { url: 'https://euvsdisinfo.eu/feed/', source: 'EUvsDisinfo' },
+        { url: 'https://fullfact.org/feed/all/', source: 'Full Fact' },
+        { url: 'https://feeds.bbci.co.uk/news/reality_check/rss.xml', source: 'BBC Verify' },
+        { url: 'https://www.euronews.com/rss?format=mrss&level=theme&name=my-europe', source: 'Euronews Europe' }
     ]
 };
+
+// Open Uyghur News Terminology Glossary (mirrors /glossary.json)
+const UYGHUR_GLOSSARY = [
+    ['رو Christmas دېستۋو', 'روژدېستۋو'],
+    ['ياۋروپا بىرلەشمىسى', 'ياۋروپا ئىتتىپاقى'],
+    ['سۈنئىي ئىدراك', 'سۈنئىي ئەقىل'],
+    ['يالغان خەۋەر', 'يالغان ئۇچۇر'],
+    ['تور بىخەتەرلىكى', 'رەقەملىك بىخەتەرلىك'],
+    ['كىشىلىك ھوقۇق', 'ئىنسان ھەقلىرى'],
+    ['ئاپتوماتىك ماشىنا', 'سۈنئىي ئەقىل']
+];
+
+function applyUyghurGlossary(text) {
+    if (!text) return '';
+    let out = String(text);
+    for (const [wrong, right] of UYGHUR_GLOSSARY) {
+        if (out.includes(wrong)) out = out.split(wrong).join(right);
+    }
+    return out.replace(/\s+([،؛؟.!])/g, '$1').trim();
+}
 
 function decodeEntities(str) {
     if (!str) return '';
@@ -203,8 +229,8 @@ async function translatePair(title, summary) {
         if (data && Array.isArray(data[0])) {
             const translated = data[0].map(part => part[0]).join('');
             const parts = translated.split(/\s*@@@\s*/);
-            const titleUg = (parts[0] || cleanTitle).trim();
-            const summaryUg = (parts[1] || cleanSummary || titleUg).trim();
+            const titleUg = applyUyghurGlossary((parts[0] || cleanTitle).trim());
+            const summaryUg = applyUyghurGlossary((parts[1] || cleanSummary || titleUg).trim());
             return { titleUg, summaryUg };
         }
     } catch {}
