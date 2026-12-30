@@ -1865,6 +1865,7 @@
         <div class="container nav-row">
             <ul class="category-nav" role="tablist">
                 <li><button type="button" class="cat-btn active" role="tab" aria-selected="true" data-cat="top" data-ug="مۇھىم خەۋەرلەر" onclick="switchCategory('top', this)">مۇھىم خەۋەرلەر</button></li>
+                <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="uyghurs" data-ug="ئۇيغۇرلار" onclick="switchCategory('uyghurs', this)">ئۇيغۇرلار</button></li>
                 <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="world" data-ug="دۇنيا" onclick="switchCategory('world', this)">دۇنيا</button></li>
                 <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="tech" data-ug="تېخنىكا" onclick="switchCategory('tech', this)">تېخنىكا</button></li>
                 <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="business" data-ug="ئىقتىساد" onclick="switchCategory('business', this)">ئىقتىساد</button></li>
@@ -2227,6 +2228,10 @@
                 { url: 'https://www.theguardian.com/world/rss', source: 'The Guardian', isDirect: true },
                 { url: 'https://www.euronews.com/rss?format=mrss&level=theme&name=news', source: 'Euronews', isDirect: true }
             ],
+            uyghurs: [
+                { url: 'https://www.theguardian.com/world/uyghurs/rss', source: 'The Guardian', isDirect: true },
+                { url: 'https://news.google.com/rss/search?q=Uyghur+OR+Uyghurs+OR+%22East+Turkistan%22+OR+Xinjiang+when:30d&hl=en-US&gl=US&ceid=US:en', source: 'International Media', isDirect: false }
+            ],
             world: [
                 { url: 'https://feeds.bbci.co.uk/news/world/rss.xml', source: 'BBC World', isDirect: true },
                 { url: 'https://rss.dw.com/xml/rss-en-world', source: 'Deutsche Welle', isDirect: true },
@@ -2263,6 +2268,7 @@
 
         const CATEGORY_LABELS = {
             top: 'مۇھىم خەۋەرلەر',
+            uyghurs: 'ئۇيغۇرلارغا ئائىت خەلقئارالىق خەۋەرلەر',
             world: 'دۇنيا خەۋەرلىرى',
             tech: 'تېخنىكا',
             business: 'ئىقتىساد ۋە پۇل-مۇئامىلە',
