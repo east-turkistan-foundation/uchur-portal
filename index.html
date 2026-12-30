@@ -2702,10 +2702,25 @@
                             const edgeData = await edgeRes.json();
                             if (edgeData && edgeData.status === 'ok' && Array.isArray(edgeData.articles) && edgeData.articles.length > 0) {
                                 if (requestId !== activeRequestId) return;
-                                currentArticles = edgeData.articles.map(item => ({
-                                    ...item,
-                                    time: formatRelativeTime(item.pubDate)
+                                // If edge translation was rate-limited (items still English), translate cleanly client-side
+                                const hasUg = (s) => /[\u0621-\u06FF]/.test(s || '');
+                                const hydrated = await Promise.all(edgeData.articles.map(async (item) => {
+                                    let titleUg = item.titleUg || item.originalTitle || '';
+                                    let summaryUg = item.summaryUg || titleUg;
+                                    if (!hasUg(titleUg)) {
+                                        const pair = await translateArticlePair(item.originalTitle || titleUg, summaryUg);
+                                        titleUg = pair.titleUg || titleUg;
+                                        summaryUg = pair.summaryUg || summaryUg;
+                                    }
+                                    return {
+                                        ...item,
+                                        titleUg,
+                                        summaryUg,
+                                        time: formatRelativeTime(item.pubDate)
+                                    };
                                 }));
+                                if (requestId !== activeRequestId) return;
+                                currentArticles = hydrated;
                                 saveCachedCategory(category, currentArticles);
                                 setNotice('');
                                 renderSourceFilters();
