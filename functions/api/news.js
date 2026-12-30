@@ -163,6 +163,28 @@ async function fetchFeed(feedConfig) {
     }
 }
 
+async function fetchOgImage(articleUrl) {
+    if (!articleUrl || !/^https?:\/\//i.test(articleUrl)) return '';
+    try {
+        const res = await fetchWithTimeout(articleUrl, {
+            headers: {
+                'User-Agent': 'UyghurKeyUpdates/1.0 (+https://eastturkistanfoundation.org)',
+                'Accept': 'text/html'
+            },
+            cf: { cacheTtl: 1800, cacheEverything: true }
+        }, 2800);
+        if (!res.ok) return '';
+        const html = (await res.text()).slice(0, 35000);
+        const ogMatch =
+            html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["'](https?:\/\/[^"']+)["']/i) ||
+            html.match(/<meta[^>]+content=["'](https?:\/\/[^"']+)["'][^>]+property=["']og:image["']/i) ||
+            html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["'](https?:\/\/[^"']+)["']/i);
+        return ogMatch && ogMatch[1] ? ogMatch[1].replace(/&amp;/g, '&') : '';
+    } catch {
+        return '';
+    }
+}
+
 async function translatePair(title, summary) {
     const cleanTitle = (title || '').trim();
     const cleanSummary = (summary || '').replace(cleanTitle, '').trim();
@@ -242,17 +264,29 @@ export async function onRequestGet(context) {
     merged.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
 
     const articles = await Promise.all(merged.map(async (item) => {
-        const { titleUg, summaryUg } = await translatePair(item.title, item.description);
+        const [pair, ogImg] = await Promise.all([
+            translatePair(item.title, item.description),
+            item.image ? Promise.resolve(item.image) : fetchOgImage(item.link)
+        ]);
         return {
             source: item.source,
             pubDate: item.pubDate || '',
-            titleUg: titleUg || item.title,
-            summaryUg: summaryUg || titleUg || item.title,
+            titleUg: pair.titleUg || item.title,
+            summaryUg: pair.summaryUg || pair.titleUg || item.title,
             originalTitle: item.title,
             link: item.link || '',
-            image: item.image || ''
+            image: ogImg || ''
         };
     }));
+
+    // Ensure the #1 featured hero card always has a real photo
+    if (articles.length > 1 && !articles[0].image) {
+        const firstWithImg = articles.findIndex(a => Boolean(a.image));
+        if (firstWithImg > 0) {
+            const [hero] = articles.splice(firstWithImg, 1);
+            articles.unshift(hero);
+        }
+    }
 
     const hasUyghur = (s) => /[\u0621-\u06FF]/.test(s || '');
     const translatedCount = articles.filter(a => hasUyghur(a.titleUg)).length;
