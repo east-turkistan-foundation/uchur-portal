@@ -7,6 +7,7 @@
     <title>ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates — بىتەرەپ، دەلىللەنگەن خەلقئارالىق ئاخبارات</title>
     <meta name="description" content="ئەڭ يېڭى مېغىزلىق ئۇچۇرلار (Uyghur Key updates) — ياۋروپا ۋە خەلقئارالىق نوپۇزلۇق ئاخبارات مەنبەلىرىنى ئاپتوماتىك يىغىپ، نۆل ئىز قوغلاش ۋە سۈنئىي ئەقىل تەرجىمە ئاشكارىلىقى بىلەن ئۇيغۇرچە ئەرەب ۋە كىرىل يېزىقلىرىدا تەمىنلەيدىغان جامائەت پاراۋانلىقى سۇپىسى.">
     <meta name="theme-color" content="#0F172A">
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta property="og:title" content="ئەڭ يېڭى مېغىزلىق ئۇچۇرلار | Uyghur Key updates">
     <meta property="og:description" content="بىتەرەپ، دەلىللەنگەن خەلقئارالىق ئاخبارات — Stichting East Turkistan Foundation (Netherlands, ANBI) تەشەببۇسى.">
     <meta property="og:type" content="website">
@@ -1037,6 +1038,64 @@
             font-weight: 500;
         }
 
+        .card-footer-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bookmark-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .bookmark-btn:hover {
+            border-color: var(--brand-blue);
+            color: var(--brand-blue);
+        }
+
+        .bookmark-btn.saved {
+            background-color: var(--brand-accent-soft);
+            border-color: var(--brand-blue);
+            color: var(--brand-blue);
+        }
+
+        .bookmark-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .install-pwa-btn {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #E0F2FE;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .install-pwa-btn.visible {
+            display: inline-flex;
+        }
+
+        .install-pwa-btn:hover {
+            background: rgba(56, 189, 248, 0.28);
+        }
+
         /* =========================================================
            5. Skeleton Loading States (Zero CLS)
            ========================================================= */
@@ -1741,6 +1800,11 @@
                 </div>
 
                 <div class="utility-controls">
+                    <button type="button" class="install-pwa-btn" id="installPwaBtn" onclick="promptPwaInstall()">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span data-ug="ئەپ قىلىپ ئورنىتىش">ئەپ قىلىپ ئورنىتىش</span>
+                    </button>
+
                     <!-- Dual-Script Switcher (Uyghur Arabic / Uyghur Cyrillic) -->
                     <div class="script-switcher" role="group" aria-label="يېزىق تاللاش / Script Selector">
                         <button type="button" class="script-btn active" data-script-opt="arab" onclick="setScript('arab')">ئۇيغۇرچە</button>
@@ -1806,6 +1870,8 @@
                 <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="business" data-ug="ئىقتىساد" onclick="switchCategory('business', this)">ئىقتىساد</button></li>
                 <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="science" data-ug="ئىلىم-پەن" onclick="switchCategory('science', this)">ئىلىم-پەن</button></li>
                 <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="health" data-ug="ساغلاملىق" onclick="switchCategory('health', this)">ساغلاملىق</button></li>
+                <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="factcheck" data-ug="پاكىت تەكشۈرۈش" onclick="switchCategory('factcheck', this)">پاكىت تەكشۈرۈش</button></li>
+                <li><button type="button" class="cat-btn" role="tab" aria-selected="false" data-cat="saved" id="savedTabBtn" onclick="switchCategory('saved', this)"><span data-ug="ساقلانغانلار">ساقلانغانلار</span> <span id="savedCountBadge">(0)</span></button></li>
             </ul>
 
             <button type="button" class="nav-security-btn" onclick="openModal('securityModal')" title="ئۇچۇر بىخەتەرلىكى ۋە مېدىيا ساۋاتى">
@@ -1834,6 +1900,10 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span data-ug="ئوچۇق AI تەرجىمىسى ۋە نەشر ھوقۇقى">ئوچۇق AI تەرجىمىسى ۋە نەشر ھوقۇقى</span>
                 </button>
+                <a href="/transparency.html" class="trust-pill" style="font-family:var(--font-latin); direction:ltr;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>For Funders &amp; Transparency (EN)</span>
+                </a>
             </div>
         </div>
 
@@ -1884,6 +1954,14 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                             <span data-ug="ئۇچۇر بىخەتەرلىكى قوللانمىسى">ئۇچۇر بىخەتەرلىكى قوللانمىسى</span>
                         </button>
+                        <a href="/transparency.html" class="footer-modal-btn" style="font-family:var(--font-latin); direction:ltr;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span>Transparency &amp; Grant Overview (EN)</span>
+                        </a>
+                        <a href="/glossary.json" target="_blank" rel="noopener noreferrer" class="footer-modal-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span data-ug="ئوچۇق ئاتالغۇلار لۇغىتى">ئوچۇق ئاتالغۇلار لۇغىتى</span>
+                        </a>
                     </div>
                 </div>
 
@@ -2033,6 +2111,9 @@
                     <div class="source-chip"><strong>Al Jazeera</strong><span>International · Global Desk</span></div>
                     <div class="source-chip"><strong>Nature News</strong><span>International · Peer-Reviewed Science</span></div>
                     <div class="source-chip"><strong>WHO News</strong><span>United Nations · Global Health</span></div>
+                    <div class="source-chip"><strong>EUvsDisinfo</strong><span>European Union · Anti-Disinformation</span></div>
+                    <div class="source-chip"><strong>Full Fact</strong><span>United Kingdom · Independent Fact-Check</span></div>
+                    <div class="source-chip"><strong>BBC Verify</strong><span>United Kingdom · Fact-Checking Desk</span></div>
                 </div>
             </div>
         </div>
@@ -2171,6 +2252,12 @@
                 { url: 'https://feeds.bbci.co.uk/news/health/rss.xml', source: 'BBC Health', isDirect: true },
                 { url: 'https://www.theguardian.com/society/health/rss', source: 'The Guardian', isDirect: true },
                 { url: 'https://www.who.int/rss-feeds/news-english.xml', source: 'WHO News', isDirect: true }
+            ],
+            factcheck: [
+                { url: 'https://euvsdisinfo.eu/feed/', source: 'EUvsDisinfo', isDirect: true },
+                { url: 'https://fullfact.org/feed/all/', source: 'Full Fact', isDirect: true },
+                { url: 'https://feeds.bbci.co.uk/news/reality_check/rss.xml', source: 'BBC Verify', isDirect: true },
+                { url: 'https://www.euronews.com/rss?format=mrss&level=theme&name=my-europe', source: 'Euronews Europe', isDirect: true }
             ]
         };
 
@@ -2180,8 +2267,94 @@
             tech: 'تېخنىكا',
             business: 'ئىقتىساد ۋە پۇل-مۇئامىلە',
             science: 'ئىلىم-پەن',
-            health: 'ساغلاملىق'
+            health: 'ساغلاملىق',
+            factcheck: 'پاكىت تەكشۈرۈش ۋە يالغان ئۇچۇرغا قارشى',
+            saved: 'ساقلانغان خەۋەرلەر'
         };
+
+        const BOOKMARKS_KEY = 'uchur_bookmarks_v1';
+        let deferredPwaPrompt = null;
+
+        const UYGHUR_GLOSSARY = [
+            ['رو Christmas دېستۋو', 'روژدېستۋو'],
+            ['ياۋروپا بىرلەشمىسى', 'ياۋروپا ئىتتىپاقى'],
+            ['سۈنئىي ئىدراك', 'سۈنئىي ئەقىل'],
+            ['يالغان خەۋەر', 'يالغان ئۇچۇر'],
+            ['تور بىخەتەرلىكى', 'رەقەملىك بىخەتەرلىك'],
+            ['كىشىلىك ھوقۇق', 'ئىنسان ھەقلىرى'],
+            ['ئاپتوماتىك ماشىنا', 'سۈنئىي ئەقىل']
+        ];
+
+        function applyUyghurGlossary(text) {
+            if (!text) return '';
+            let out = String(text);
+            for (const [wrong, right] of UYGHUR_GLOSSARY) {
+                if (out.includes(wrong)) out = out.split(wrong).join(right);
+            }
+            return out.replace(/\s+([،؛؟.!])/g, '$1').trim();
+        }
+
+        function getBookmarks() {
+            try {
+                const raw = localStorage.getItem(BOOKMARKS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveBookmarks(list) {
+            try {
+                localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list));
+            } catch (e) {}
+            updateSavedBadge();
+        }
+
+        function articleKey(article) {
+            return (article && (article.link || article.originalTitle || article.titleUg)) || '';
+        }
+
+        function isBookmarked(article) {
+            const key = articleKey(article);
+            if (!key) return false;
+            return getBookmarks().some(b => articleKey(b) === key);
+        }
+
+        function toggleBookmark(index, event) {
+            if (event) event.stopPropagation();
+            const article = currentArticles[index];
+            if (!article) return;
+            const key = articleKey(article);
+            const list = getBookmarks();
+            const existingIdx = list.findIndex(b => articleKey(b) === key);
+            if (existingIdx >= 0) {
+                list.splice(existingIdx, 1);
+            } else {
+                list.unshift(article);
+            }
+            saveBookmarks(list);
+            if (currentCategory === 'saved') {
+                currentArticles = list;
+                renderSourceFilters();
+            }
+            applySearchAndRender();
+        }
+
+        function updateSavedBadge() {
+            const badge = document.getElementById('savedCountBadge');
+            if (badge) badge.textContent = `(${getBookmarks().length})`;
+        }
+
+        function promptPwaInstall() {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            deferredPwaPrompt.userChoice.finally(() => {
+                deferredPwaPrompt = null;
+                const btn = document.getElementById('installPwaBtn');
+                if (btn) btn.classList.remove('visible');
+            });
+        }
 
         const CACHE_TTL_MS = 15 * 60 * 1000; // 15 مىنۇت
         const CACHE_PREFIX = 'uyghur_key_v4_cache_';
@@ -2572,8 +2745,8 @@
                 if (data && Array.isArray(data[0])) {
                     const translated = data[0].map(part => part[0]).join('');
                     const parts = translated.split(/\s*@@@\s*/);
-                    const tTitle = (parts[0] || cleanTitle).trim();
-                    const tSummary = (parts[1] || cleanSummary || tTitle).trim();
+                    const tTitle = applyUyghurGlossary((parts[0] || cleanTitle).trim());
+                    const tSummary = applyUyghurGlossary((parts[1] || cleanSummary || tTitle).trim());
                     return { titleUg: tTitle, summaryUg: tSummary };
                 }
             } catch (e) {}
@@ -2672,6 +2845,15 @@
             activeSourceFilter = 'ALL';
             const requestId = ++activeRequestId;
             document.getElementById('sectionTitle').textContent = t(CATEGORY_LABELS[category] || 'مۇھىم خەۋەرلەر');
+
+            // Local Private Bookmarks tab (zero server calls, works offline!)
+            if (category === 'saved') {
+                currentArticles = getBookmarks();
+                setNotice(currentArticles.length === 0 ? 'ھازىرچە ساقلانغان خەۋەر يوق — خالىغان خەۋەر كارتىسىدىكى ساقلاش بەلگىسىنى بېسىپ ساقلىۋالالايسىز.' : '');
+                renderSourceFilters();
+                applySearchAndRender();
+                return;
+            }
 
             // 1. Instant load from localStorage cache (< 100ms) when valid
             const cached = getCachedCategory(category);
@@ -2926,7 +3108,12 @@
                                     <span>${readLabel}</span>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                                 </button>
-                                <span class="ai-tag">${aiLabel}</span>
+                                <div class="card-footer-right">
+                                    <span class="ai-tag">${aiLabel}</span>
+                                    <button type="button" class="bookmark-btn${isBookmarked(article) ? ' saved' : ''}" onclick="toggleBookmark(${idx}, event)" aria-label="${escapeHtml(t('ساقلىۋېلىش'))}" title="${escapeHtml(t('ساقلىۋېلىش'))}">
+                                        <svg viewBox="0 0 24 24" fill="${isBookmarked(article) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </article>
@@ -3072,10 +3259,23 @@
 
             // Apply initial script & date (without overwriting manual preference)
             setScript(currentScript, false);
+            updateSavedBadge();
             loadLiveNews('top', false);
 
+            // Register Zero-Tracking Offline PWA Service Worker
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+                const btn = document.getElementById('installPwaBtn');
+                if (btn) btn.classList.add('visible');
+            });
+
             setInterval(() => {
-                loadLiveNews(currentCategory, true);
+                if (currentCategory !== 'saved') loadLiveNews(currentCategory, true);
             }, CACHE_TTL_MS);
         })();
     </script>

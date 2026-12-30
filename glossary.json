@@ -1,0 +1,17 @@
+{
+  "name": "Open Uyghur News Terminology Glossary",
+  "maintainer": "Stichting East Turkistan Foundation (Netherlands, ANBI)",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "Open-source post-processing glossary that normalizes common machine-translation errors in Uyghur international news, European institutions, human rights, and digital security terminology.",
+  "replacements": [
+    { "from": "رو Christmas دېستۋو", "to": "روژدېستۋو", "note": "Fix split Christmas translation" },
+    { "from": "ياۋروپا بىرلەشمىسى", "to": "ياۋروپا ئىتتىپاقى", "note": "Standard Uyghur term for European Union" },
+    { "from": "ب د ت", "to": "ب د ت (بىرلەشكەن دۆلەتلەر تەشكىلاتى)", "note": "Clarify UN acronym on first read" },
+    { "from": "سۈنئىي ئىدراك", "to": "سۈنئىي ئەقىل", "note": "Standard Uyghur term for Artificial Intelligence" },
+    { "from": "يالغان خەۋەر", "to": "يالغان ئۇچۇر", "note": "Standard term for disinformation" },
+    { "from": "تور بىخەتەرلىكى", "to": "رەقەملىك بىخەتەرلىك", "note": "Consistent cybersecurity terminology" },
+    { "from": "كىشىلىك ھوقۇق", "to": "ئىنسان ھەقلىرى", "note": "Consistent human rights terminology" },
+    { "from": "ئاپتوماتىك ماشىنا", "to": "سۈنئىي ئەقىل", "note": "Cleaner AI context" }
+  ]
+}
