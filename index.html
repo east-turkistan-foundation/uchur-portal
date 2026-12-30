@@ -1742,10 +1742,10 @@
                 </div>
 
                 <div class="utility-controls">
-                    <!-- 3-Script Switcher (Arabic / Latin / Cyrillic) -->
+                    <!-- 3-Script Switcher (Arabic / Common Turkic Latin / Cyrillic) -->
                     <div class="script-switcher" role="group" aria-label="يېزىق تاللاش / Script Selector">
                         <button type="button" class="script-btn active" data-script-opt="arab" onclick="setScript('arab')">ئۇيغۇرچە</button>
-                        <button type="button" class="script-btn" data-script-opt="latn" onclick="setScript('latn')">Uyghurche</button>
+                        <button type="button" class="script-btn" data-script-opt="latn" onclick="setScript('latn')">Uyğurçä</button>
                         <button type="button" class="script-btn" data-script-opt="cyrl" onclick="setScript('cyrl')">Уйғурчә</button>
                     </div>
 
@@ -2233,13 +2233,14 @@
         let hasEdgeRssApi = true;
 
         // =========================================================
-        // 1. Uyghur 3-Script Transliterator (UAS -> ULY Latin & USY Cyrillic)
+        // 1. Uyghur 3-Script Transliterator (UAS -> OTS Common Turkic Latin & USY Cyrillic)
         // =========================================================
+        // Organization of Turkic States (OTS) 34-letter Common Turkic Alphabet (Baku 2024)
         const UG_TO_LATN = {
-            'ا': 'a', 'ە': 'e', 'ې': 'ë', 'ى': 'i', 'و': 'o', 'ۇ': 'u', 'ۆ': 'ö', 'ۈ': 'ü',
-            'ب': 'b', 'پ': 'p', 'ت': 't', 'ج': 'j', 'چ': 'ch', 'خ': 'x', 'د': 'd', 'ر': 'r',
-            'ز': 'z', 'ژ': 'zh', 'س': 's', 'ش': 'sh', 'غ': 'gh', 'ف': 'f', 'ق': 'q', 'ك': 'k',
-            'گ': 'g', 'ڭ': 'ng', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ھ': 'h', 'ۋ': 'w', 'ي': 'y',
+            'ا': 'a', 'ە': 'ä', 'ې': 'e', 'ى': 'i', 'و': 'o', 'ۇ': 'u', 'ۆ': 'ö', 'ۈ': 'ü',
+            'ب': 'b', 'پ': 'p', 'ت': 't', 'ج': 'c', 'چ': 'ç', 'خ': 'x', 'د': 'd', 'ر': 'r',
+            'ز': 'z', 'ژ': 'j', 'س': 's', 'ش': 'ş', 'غ': 'ğ', 'ف': 'f', 'ق': 'q', 'ك': 'k',
+            'گ': 'g', 'ڭ': 'ñ', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ھ': 'h', 'ۋ': 'v', 'ي': 'y',
             '،': ',', '؛': ';', '؟': '?', 'ـ': ''
         };
 
@@ -2277,8 +2278,9 @@
                 }
             }
 
-            // Capitalize first letter of sentences cleanly for Latin/Cyrillic
-            return out.replace(/(^|[.!?«]\s*)([a-zöüëа-яәөүҗқғһң])/g, function(m, prefix, letter) {
+            // Capitalize first letter of sentences cleanly for Common Turkic Latin & Cyrillic
+            return out.replace(/(^|[.!?«]\s*)([a-zäçğöüşñа-яәөүҗқғһң])/g, function(m, prefix, letter) {
+                if (script === 'latn' && letter === 'i') return prefix + 'İ';
                 return prefix + letter.toUpperCase();
             });
         }
