@@ -54,7 +54,7 @@ function decodeEntities(str) {
 }
 
 function getTag(block, tagName) {
-    const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName>`, 'i');
+    const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, 'i');
     const m = block.match(re);
     return m ? m[1].trim() : '';
 }
