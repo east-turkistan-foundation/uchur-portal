@@ -41,7 +41,6 @@ function decodeEntities(str) {
     if (!str) return '';
     return str
         .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-        .replace(/<[^>]+>/g, ' ')
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>')
@@ -49,12 +48,13 @@ function decodeEntities(str) {
         .replace(/&#039;|&#39;|&apos;/g, "'")
         .replace(/&nbsp;/g, ' ')
         .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(parseInt(code, 10)))
+        .replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 }
 
 function getTag(block, tagName) {
-    const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, 'i');
+    const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName>`, 'i');
     const m = block.match(re);
     return m ? m[1].trim() : '';
 }
@@ -254,10 +254,14 @@ export async function onRequestGet(context) {
         };
     }));
 
+    const hasUyghur = (s) => /[\u0621-\u06FF]/.test(s || '');
+    const translatedCount = articles.filter(a => hasUyghur(a.titleUg)).length;
+
     const body = JSON.stringify({
         status: 'ok',
         category,
         updatedAt: Date.now(),
+        translated: translatedCount > 0,
         articles
     });
 
@@ -265,11 +269,13 @@ export async function onRequestGet(context) {
         status: 200,
         headers: {
             'Content-Type': 'application/json; charset=utf-8',
-            'Cache-Control': 'public, max-age=900, stale-while-revalidate=600',
+            'Cache-Control': translatedCount > 0 ? 'public, max-age=900, stale-while-revalidate=600' : 'no-store',
             'X-Cache': 'MISS'
         }
     });
 
-    context.waitUntil(cache.put(cacheKey, response.clone()));
+    if (translatedCount > 0) {
+        context.waitUntil(cache.put(cacheKey, response.clone()));
+    }
     return response;
 }
